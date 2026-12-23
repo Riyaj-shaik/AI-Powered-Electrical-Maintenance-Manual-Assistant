@@ -4,11 +4,11 @@ An engineer-facing search assistant for finding model-specific maintenance instr
 
 ## Current progress
 
-Phase 1 established the project layout. Phase 2 adds a searchable-PDF text extraction foundation. Scanned pages are flagged for OCR in Phase 3. No evaluation results or performance claims are reported until measurements have been run.
+Phase 1 established the project layout. Phase 2 added page-level PDF extraction; Phase 3 adds OCR for scanned pages. No evaluation results or performance claims are reported until measurements have been run.
 
 ## Python service setup (Windows)
 
-Python 3.11 or newer is recommended. Install Python and ensure the Python launcher or `python` command is available, then run from the repository root:
+Python 3.11 or newer is recommended. Install Python and ensure the Python launcher or `python` command is available. Install Tesseract OCR separately and make `tesseract.exe` available on PATH, or pass its full path with `--tesseract-cmd` (or set `TESSERACT_CMD`). Then run from the repository root:
 
 ```powershell
 py -3.11 -m venv .venv
@@ -31,8 +31,14 @@ Run page-level extraction from the repository root:
 python rag-service\app\ingestion\extract_pdfs.py
 ```
 
-The script writes one JSON Lines file per PDF to `data/processed/`. Each record retains the one-based PDF page number, original filename, file SHA-256, and configured model metadata. Pages without enough selectable text are marked `needs_ocr`; OCR is added in Phase 3. Override the input/output locations with `--manuals-dir`, `--output-dir`, and `--metadata-file`.
+The script writes one JSON Lines file per PDF to `data/processed/`. Each record retains the one-based PDF page number, original filename, file SHA-256, and configured model metadata. Pages without enough selectable text are rendered at 250 DPI and sent to Tesseract. Output records identify `text` or `ocr` and include an average OCR word confidence when Tesseract supplies one. If OCR returns no text, the page remains marked `needs_ocr`. Override locations with `--manuals-dir`, `--output-dir`, and `--metadata-file`; tune rendering with `--ocr-dpi` (100 to 600).
+
+Run the ingestion unit tests after installing dependencies:
+
+```powershell
+python -m pytest rag-service\tests -q
+```
 
 ## Current machine setup status
 
-At the time of Phase 1 inspection, Node.js v26.15.1 and npm 11.21.3 were available. Python and Tesseract were not found on PATH, so the Python extractor has not yet been executed on this machine.
+At the time of Phase 1 inspection, Node.js v26.15.1 and npm 11.21.3 were available. Python and Tesseract were not found on PATH. The OCR implementation therefore has not been executed on this machine and requires those local installs before it can process manuals.
