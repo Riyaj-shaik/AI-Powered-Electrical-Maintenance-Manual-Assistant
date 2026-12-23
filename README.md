@@ -4,14 +4,14 @@ An engineer-facing search assistant for finding model-specific maintenance instr
 
 ## Current progress
 
-Phases 1–12 now have implementation scaffolding for PDF ingestion, OCR, chunking, local embeddings, ChromaDB, model-aware retrieval, optional Groq generation, the Python and Node APIs, React UI with PDF viewing, and MCP tools. Phase 13's synthetic evaluation set and runner are ready, but no benchmark has been run. Phase 14 documentation is in progress; runtime verification still needs the local Python/Tesseract setup and JavaScript dependencies.
+Phases 1–12 have implementation for PDF ingestion, OCR, chunking, local embeddings, ChromaDB, model-aware retrieval, optional Groq generation, the Python and Node APIs, React UI with PDF viewing, and MCP tools. Phase 13's synthetic evaluation set and runner are ready, but no benchmark has been run. The Python and JavaScript dependencies are installed locally; see the verification notes below for the remaining machine-specific limits.
 
 ## Python service setup (Windows)
 
-Python 3.11 or newer is recommended. Install Python and ensure the Python launcher or `python` command is available. Install Tesseract OCR separately and make `tesseract.exe` available on PATH, or pass its full path with `--tesseract-cmd` (or set `TESSERACT_CMD`). Then run from the repository root:
+Python 3.12 is recommended. Install Python and ensure the Python launcher or `python` command is available. Install Tesseract OCR separately from the [maintainer's Windows installer page](https://github.com/stweil/tesseract/wiki) and make `tesseract.exe` available on PATH, or pass its full path with `--tesseract-cmd` (or set `TESSERACT_CMD`). Then run from the repository root:
 
 ```powershell
-py -3.11 -m venv .venv
+py -3.12 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
 python -m pip install -r rag-service\requirements.txt
@@ -175,6 +175,15 @@ npm.cmd run build
 
 The retrieval evaluation is separate from unit tests and only produces real scores after the synthetic pages have been embedded and indexed.
 
+## Verification on the current machine
+
+- Python suite: 12 passed.
+- MCP tests: 2 passed.
+- Vite production build: passed.
+- Node-to-Python smoke check: health passed, empty manual catalog returned, a model-free question requested clarification, and blank input returned HTTP 400.
+- Synthetic page chunking: 40 page records produced 40 chunks.
+- Not verified: actual OCR, sentence-transformer inference, vector retrieval, PDF viewing, or benchmark scores. Tesseract is not installed. Windows Application Control blocked a scikit-learn native DLL used by sentence-transformers, so no embeddings or Chroma benchmark index were generated. No Groq calls were made.
+
 ## Current machine setup status
 
-At the time of Phase 1 inspection, Node.js v26.15.1 and npm 11.21.3 were available. Python and Tesseract were not found on PATH. The OCR implementation therefore has not been executed on this machine and requires those local installs before it can process manuals.
+At the Phase 1 inspection, Node.js v26.15.1 and npm 11.21.3 were available; Python and Tesseract were not discoverable by the sandbox. Python 3.12 and project dependencies were later made available in the local `.venv`. Tesseract and the embedding runtime remain blocked as described above.

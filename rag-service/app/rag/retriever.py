@@ -5,14 +5,18 @@ from __future__ import annotations
 import re
 from typing import Any
 
-from sentence_transformers import SentenceTransformer
-
 from app.vectorstore.chroma_store import ManualVectorStore
 
 
 DEFAULT_EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
 DEFAULT_DISTANCE_THRESHOLD = 0.9
 MODEL_PATTERN = re.compile(r"\b[A-Z][A-Z0-9]{1,7}[- ]?\d{2,5}[A-Z0-9-]*\b", re.IGNORECASE)
+
+
+def load_embedding_model(model_name: str):
+    from sentence_transformers import SentenceTransformer
+
+    return SentenceTransformer(model_name, device="cpu")
 
 
 def model_mentions(question: str) -> list[str]:
@@ -48,9 +52,15 @@ class ManualRetriever:
         if not 0 <= distance_threshold <= 2:
             raise ValueError("distance_threshold must be between 0 and 2")
         self.store = store or ManualVectorStore()
-        self.model = SentenceTransformer(embedding_model, device="cpu")
+        self._model = None
         self.embedding_model = embedding_model
         self.distance_threshold = distance_threshold
+
+    @property
+    def model(self):
+        if self._model is None:
+            self._model = load_embedding_model(self.embedding_model)
+        return self._model
 
     def search(
         self,

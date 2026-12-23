@@ -1,6 +1,7 @@
 .env
 .env.*.local
 .venv/
+.tools/
 venv/
 __pycache__/
 *.py[cod]
@@ -8,5 +9,8 @@ __pycache__/
 node_modules/
 dist/
 data/processed/
+data/evaluation/chunks.jsonl
+data/evaluation/embedded_chunks.jsonl
+data/evaluation/results.json
 data/raw/manuals/*.pdf
 rag-service/chroma_db/

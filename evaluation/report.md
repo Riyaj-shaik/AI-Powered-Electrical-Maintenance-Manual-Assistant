@@ -16,4 +16,4 @@ The synthetic evaluation set contains 40 questions across 10 synthetic equipment
 
 ## Results
 
-**Not run.** Python, Tesseract, and project dependencies are not installed in the current workspace, and no real PDF manuals are present. This report intentionally contains no fabricated scores. Run `scripts/evaluate_retrieval.py` after indexing the synthetic corpus to produce `data/evaluation/results.json` with measured retrieval metrics.
+**Not run.** Python dependencies are installed, but Windows Application Control blocks a scikit-learn native DLL imported by sentence-transformers. The synthetic corpus has been chunked, but no embeddings or Chroma evaluation index could be generated. Tesseract is also not installed, and no real PDF manuals are present. This report contains no fabricated scores. After the embedding runtime is available, embed and index the synthetic corpus, then run `scripts/evaluate_retrieval.py` to produce `data/evaluation/results.json` with measured retrieval metrics.

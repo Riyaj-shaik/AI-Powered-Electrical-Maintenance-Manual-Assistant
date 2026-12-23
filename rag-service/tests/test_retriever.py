@@ -15,10 +15,26 @@ def test_choose_model_requests_clarification_for_missing_or_conflicting_model():
     assert "TX-550" in message
 
 
+def test_missing_model_asks_before_loading_embedding_model(monkeypatch):
+    def fail_if_loaded(_model_name):
+        raise AssertionError("model should not load until model selection is clear")
+
+    monkeypatch.setattr(retriever, "load_embedding_model", fail_if_loaded)
+    service = retriever.ManualRetriever(store=object())
+
+    result = service.search("How do I check overheating?")
+
+    assert result["status"] == "needs_clarification"
+
+
 def test_search_returns_cited_results_for_selected_model(monkeypatch):
+    class Vector(list):
+        def tolist(self):
+            return list(self)
+
     class FakeEncoder:
         def encode(self, text, normalize_embeddings):
-            return [1.0, 0.0]
+            return Vector([1.0, 0.0])
 
     class FakeStore:
         def search(self, embedding, equipment_model, top_k):
@@ -31,7 +47,7 @@ def test_search_returns_cited_results_for_selected_model(monkeypatch):
                 }
             ]
 
-    monkeypatch.setattr(retriever, "SentenceTransformer", lambda *args, **kwargs: FakeEncoder())
+    monkeypatch.setattr(retriever, "load_embedding_model", lambda model_name: FakeEncoder())
     service = retriever.ManualRetriever(store=FakeStore())
 
     result = service.search("Why is TX-450 overheating?")
