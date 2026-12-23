@@ -101,8 +101,9 @@ def extract_pdf(
                     )
             records.append(
                 {
-                    "manual_id": metadata.get("manual_id"),
+                    "manual_id": metadata.get("manual_id") or file_hash[:12],
                     "manual_name": metadata.get("manual_name", pdf_path.name),
+                    "original_filename": pdf_path.name,
                     "equipment_model": metadata.get("equipment_model"),
                     "page_number": index + 1,
                     "source_type": source_type,
