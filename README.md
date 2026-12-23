@@ -4,7 +4,7 @@ An engineer-facing search assistant for finding model-specific maintenance instr
 
 ## Current progress
 
-Phase 1 established the project layout. Phase 2 added page-level PDF extraction, Phase 3 added OCR, and Phase 4 adds section-aware chunking plus local embeddings. No evaluation results or performance claims are reported until measurements have been run.
+Phase 1 established the project layout. Phase 2 added page-level PDF extraction, Phase 3 added OCR, Phase 4 added section-aware chunking and local embeddings, and Phase 5 adds local ChromaDB storage. No evaluation results or performance claims are reported until measurements have been run.
 
 ## Python service setup (Windows)
 
@@ -56,6 +56,16 @@ python rag-service\app\embeddings\embed_chunks.py
 ```
 
 The default model is `sentence-transformers/all-MiniLM-L6-v2`. Its model files are downloaded the first time it runs, so that first run needs internet access; inference then runs locally on CPU and does not call a paid API. The script writes vectors and their source metadata to `data/processed/embedded_chunks.jsonl` for the vector-store phase. Change the model with `--model` and batch size with `--batch-size`.
+
+## Local vector store
+
+Store the embedded chunks in ChromaDB:
+
+```powershell
+python rag-service\app\vectorstore\chroma_store.py
+```
+
+ChromaDB persists under `rag-service/chroma_db/` and stores the chunk text, vector, and citation metadata. Ingestion uses each stable `chunk_id` with upsert, so processing the same embedded file again updates those chunks instead of duplicating them. Search requires an exact equipment model filter. The vector-store API accepts a query embedding; Phase 6 will connect it to question embedding and RAG retrieval.
 
 ## Current machine setup status
 

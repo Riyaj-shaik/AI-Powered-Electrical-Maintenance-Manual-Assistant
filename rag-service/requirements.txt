@@ -3,5 +3,6 @@ PyMuPDF>=1.24,<2.0
 Pillow>=10,<12
 pytesseract>=0.3.13,<0.4
 sentence-transformers>=3,<4
+chromadb>=0.5,<2
 pytest>=8,<9
 
