@@ -4,7 +4,7 @@ An engineer-facing search assistant for finding model-specific maintenance instr
 
 ## Current progress
 
-Phase 1 established the project layout. Phase 2 added page-level PDF extraction; Phase 3 adds OCR for scanned pages. No evaluation results or performance claims are reported until measurements have been run.
+Phase 1 established the project layout. Phase 2 added page-level PDF extraction, Phase 3 added OCR, and Phase 4 adds section-aware chunking plus local embeddings. No evaluation results or performance claims are reported until measurements have been run.
 
 ## Python service setup (Windows)
 
@@ -38,6 +38,24 @@ Run the ingestion unit tests after installing dependencies:
 ```powershell
 python -m pytest rag-service\tests -q
 ```
+
+## Chunking and local embeddings
+
+Chunk extracted pages without merging text across page boundaries:
+
+```powershell
+python rag-service\app\ingestion\chunk_pages.py
+```
+
+This reads `*.pages.jsonl` from `data/processed/` and writes `chunks.jsonl`. The default chunk size is 1,000 characters with 150 characters of overlap. Section headings are retained when recognizable; every chunk keeps its manual, model, page, text/OCR source, and OCR confidence metadata.
+
+Generate CPU embeddings locally:
+
+```powershell
+python rag-service\app\embeddings\embed_chunks.py
+```
+
+The default model is `sentence-transformers/all-MiniLM-L6-v2`. Its model files are downloaded the first time it runs, so that first run needs internet access; inference then runs locally on CPU and does not call a paid API. The script writes vectors and their source metadata to `data/processed/embedded_chunks.jsonl` for the vector-store phase. Change the model with `--model` and batch size with `--batch-size`.
 
 ## Current machine setup status
 
