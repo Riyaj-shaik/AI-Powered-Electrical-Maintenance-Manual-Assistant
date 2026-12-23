@@ -4,7 +4,7 @@ An engineer-facing search assistant for finding model-specific maintenance instr
 
 ## Current progress
 
-Phase 1 established the project layout. Phase 2 added page-level PDF extraction, Phase 3 added OCR, Phase 4 added section-aware chunking and local embeddings, and Phase 5 adds local ChromaDB storage. No evaluation results or performance claims are reported until measurements have been run.
+Phase 1 established the project layout. Phases 2–5 added PDF extraction, OCR, chunking, local embeddings, and ChromaDB storage. Phase 6 adds model-aware semantic retrieval. No evaluation results or performance claims are reported until measurements have been run.
 
 ## Python service setup (Windows)
 
@@ -65,7 +65,13 @@ Store the embedded chunks in ChromaDB:
 python rag-service\app\vectorstore\chroma_store.py
 ```
 
-ChromaDB persists under `rag-service/chroma_db/` and stores the chunk text, vector, and citation metadata. Ingestion uses each stable `chunk_id` with upsert, so processing the same embedded file again updates those chunks instead of duplicating them. Search requires an exact equipment model filter. The vector-store API accepts a query embedding; Phase 6 will connect it to question embedding and RAG retrieval.
+ChromaDB persists under `rag-service/chroma_db/` and stores the chunk text, vector, and citation metadata. Ingestion uses each stable `chunk_id` with upsert, so processing the same embedded file again updates those chunks instead of duplicating them. Search requires an exact equipment model filter and accepts a query embedding from the retrieval layer.
+
+## Model-aware retrieval
+
+The retrieval layer embeds each question with the same local sentence-transformer model and searches Chroma with an exact equipment-model filter. Missing or conflicting model information returns a clarification status without searching. Results include the matching text, manual name, model, page, section, OCR information, and Chroma distance. The default distance cutoff is `0.9` and can be changed when constructing `ManualRetriever`; it must be tuned with the evaluation set before relying on it operationally.
+
+The retrieval module is `rag-service/app/rag/retriever.py`. It is ready to be called by the Python API in a later phase; no HTTP service is added here.
 
 ## Current machine setup status
 
