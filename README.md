@@ -4,7 +4,7 @@ An engineer-facing search assistant for finding model-specific maintenance instr
 
 ## Current progress
 
-Phase 1 established the project layout. Phases 2–6 added PDF extraction, OCR, chunking, local embeddings, ChromaDB storage, and model-aware retrieval. Phase 7 adds optional Groq answer generation. No evaluation results or performance claims are reported until measurements have been run.
+Phases 1–12 now have implementation scaffolding for PDF ingestion, OCR, chunking, local embeddings, ChromaDB, model-aware retrieval, optional Groq generation, the Python and Node APIs, React UI with PDF viewing, and MCP tools. Phase 13's synthetic evaluation set and runner are ready, but no benchmark has been run. Phase 14 documentation is in progress; runtime verification still needs the local Python/Tesseract setup and JavaScript dependencies.
 
 ## Python service setup (Windows)
 
@@ -79,7 +79,101 @@ Local extraction, embeddings, Chroma storage, and retrieval do not need a Groq k
 
 Groq is a hosted API and may charge for usage based on the account and model. The provider makes no request until it has a key and receives matching retrieval evidence. It requests structured output, assigns sources only from the retrieved chunks, keeps original excerpts available to the caller, and marks every answer for engineer verification. Rate limits, timeouts, and provider failures return safe errors without logging prompts or secrets.
 
-The provider is in `rag-service/app/llm/groq_provider.py`; the API layer will connect it in a later phase. Check Groq's current [model pricing and availability](https://console.groq.com/docs/models) before enabling hosted generation.
+The provider is in `rag-service/app/llm/groq_provider.py`. A `.env` file is not loaded automatically; set the key in the server terminal before starting Python, for example `$env:GROQ_API_KEY = "your-key"`. Check Groq's current [model pricing and availability](https://console.groq.com/docs/models) before enabling hosted generation.
+
+## Python RAG API
+
+Start the API from the `rag-service` directory:
+
+```powershell
+python -m uvicorn app.api.main:app --host 127.0.0.1 --port 8001
+```
+
+`GET /health` reports whether retrieval has been initialized and whether a Groq key is configured. `POST /query` accepts a question, optional equipment model, `top_k` (1 to 10), and `generate_answer` (false by default). Set `generate_answer` to true to request hosted generation; without a configured key the API returns retrieved source text without calling Groq. Interactive API docs are available at `http://127.0.0.1:8001/docs`.
+
+Example request:
+
+```json
+{
+  "question": "What should I check if the transformer overheats?",
+  "equipment_model": "TX-450",
+  "top_k": 5,
+  "generate_answer": false
+}
+```
+
+The API logs request method, path, status, and elapsed time. It does not log questions or API keys. FastAPI validates request fields and returns clear 422 errors for invalid input.
+
+## Node API and React app
+
+In a new PowerShell terminal from the repository root:
+
+```powershell
+cd backend
+npm.cmd install
+npm.cmd run dev
+```
+
+In another terminal:
+
+```powershell
+cd frontend
+npm.cmd install
+npm.cmd run dev
+```
+
+Open the Vite URL shown in the terminal, usually `http://localhost:5173`. The React app talks to the Node API, which proxies retrieval to the Python service. The phone layout stacks the answer and original PDF viewer. The Groq summary checkbox starts off, so hosted calls are opt-in.
+
+The Node API exposes `POST /api/chat`, `GET /api/manuals`, `GET /api/manuals/:manualId/pages/:pageNumber`, `GET /api/manuals/:manualId/file`, and `GET /api/health`. Keep the backend bound to localhost for this development setup. Place real PDFs under `data/raw/manuals/`, configure their model metadata, and run ingestion before expecting them in the manual list or viewer.
+
+## MCP server
+
+The MCP server uses the official TypeScript SDK and proxies to the Node API. After starting the Node API, install and run it from its own directory:
+
+```powershell
+cd mcp-server
+npm.cmd install
+npm.cmd start
+```
+
+It exposes `search_manual` and `get_manual_page`. Use `mcp-server/mcp.config.example.json` as the starting configuration for an MCP client, replacing the example path with this repository's absolute path. MCP protocol output uses stdout; the server does not print debug text there.
+
+## Synthetic retrieval evaluation
+
+The committed 40-question test set is synthetic and does not include a real PDF. Build a test index with the local tools:
+
+```powershell
+python rag-service\app\ingestion\chunk_pages.py --input-dir data\evaluation --output data\evaluation\chunks.jsonl
+python rag-service\app\embeddings\embed_chunks.py --input data\evaluation\chunks.jsonl --output data\evaluation\embedded_chunks.jsonl
+python rag-service\app\vectorstore\chroma_store.py --input data\evaluation\embedded_chunks.jsonl
+python scripts\evaluate_retrieval.py
+```
+
+The evaluator writes measured Recall@3, MRR, top-result source accuracy, model-filter accuracy, and retrieval latency to `data/evaluation/results.json`. `evaluation/report.md` documents the measures and currently reports that no results have been run. Use `--include-llm` only when you deliberately want 40 hosted Groq calls and have checked current account pricing. Groundedness still requires human review against the original wording.
+
+## Local service order
+
+1. Install Python and Tesseract, then install `rag-service/requirements.txt`.
+2. Add PDFs and model metadata, then run extraction, chunking, embedding, and Chroma ingestion.
+3. Start the Python API on port 8001.
+4. Start the Node API on port 3001 and the React app on port 5173.
+5. Start the MCP server only when an MCP client needs the tools.
+
+The exact page viewer needs the original PDF to exist under `data/raw/manuals/`. OCR and retrieval can work with processed data even if the original PDF is later unavailable, but the viewer cannot.
+
+## Verification commands
+
+After installing dependencies, run the available checks:
+
+```powershell
+python -m pytest rag-service\tests -q
+cd mcp-server
+npm.cmd test
+cd ..\frontend
+npm.cmd run build
+```
+
+The retrieval evaluation is separate from unit tests and only produces real scores after the synthetic pages have been embedded and indexed.
 
 ## Current machine setup status
 
