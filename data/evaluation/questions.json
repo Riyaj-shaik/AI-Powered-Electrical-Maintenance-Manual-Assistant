@@ -1,0 +1,282 @@
+[
+  {
+    "question_id": "TX450-10",
+    "question": "What isolation checks must I complete before servicing the TX-450?",
+    "equipment_model": "TX-450",
+    "expected_manual": "TX450_synthetic_manual.pdf",
+    "expected_page_number": 10
+  },
+  {
+    "question_id": "TX450-17",
+    "question": "How do I inspect the oil level and leaks on the TX-450?",
+    "equipment_model": "TX-450",
+    "expected_manual": "TX450_synthetic_manual.pdf",
+    "expected_page_number": 17
+  },
+  {
+    "question_id": "TX450-24",
+    "question": "What should I check if the cooling fan on the TX-450 stops?",
+    "equipment_model": "TX-450",
+    "expected_manual": "TX450_synthetic_manual.pdf",
+    "expected_page_number": 24
+  },
+  {
+    "question_id": "TX450-31",
+    "question": "How do I check a winding temperature alarm on the TX-450?",
+    "equipment_model": "TX-450",
+    "expected_manual": "TX450_synthetic_manual.pdf",
+    "expected_page_number": 31
+  },
+  {
+    "question_id": "TX550-10",
+    "question": "What isolation checks must I complete before servicing the TX-550?",
+    "equipment_model": "TX-550",
+    "expected_manual": "TX550_synthetic_manual.pdf",
+    "expected_page_number": 10
+  },
+  {
+    "question_id": "TX550-17",
+    "question": "How do I inspect the oil level and leaks on the TX-550?",
+    "equipment_model": "TX-550",
+    "expected_manual": "TX550_synthetic_manual.pdf",
+    "expected_page_number": 17
+  },
+  {
+    "question_id": "TX550-24",
+    "question": "What should I check if the cooling fan on the TX-550 stops?",
+    "equipment_model": "TX-550",
+    "expected_manual": "TX550_synthetic_manual.pdf",
+    "expected_page_number": 24
+  },
+  {
+    "question_id": "TX550-31",
+    "question": "How do I check a winding temperature alarm on the TX-550?",
+    "equipment_model": "TX-550",
+    "expected_manual": "TX550_synthetic_manual.pdf",
+    "expected_page_number": 31
+  },
+  {
+    "question_id": "TX660-10",
+    "question": "What isolation checks must I complete before servicing the TX-660?",
+    "equipment_model": "TX-660",
+    "expected_manual": "TX660_synthetic_manual.pdf",
+    "expected_page_number": 10
+  },
+  {
+    "question_id": "TX660-17",
+    "question": "How do I inspect the oil level and leaks on the TX-660?",
+    "equipment_model": "TX-660",
+    "expected_manual": "TX660_synthetic_manual.pdf",
+    "expected_page_number": 17
+  },
+  {
+    "question_id": "TX660-24",
+    "question": "What should I check if the cooling fan on the TX-660 stops?",
+    "equipment_model": "TX-660",
+    "expected_manual": "TX660_synthetic_manual.pdf",
+    "expected_page_number": 24
+  },
+  {
+    "question_id": "TX660-31",
+    "question": "How do I check a winding temperature alarm on the TX-660?",
+    "equipment_model": "TX-660",
+    "expected_manual": "TX660_synthetic_manual.pdf",
+    "expected_page_number": 31
+  },
+  {
+    "question_id": "TX720-10",
+    "question": "What isolation checks must I complete before servicing the TX-720?",
+    "equipment_model": "TX-720",
+    "expected_manual": "TX720_synthetic_manual.pdf",
+    "expected_page_number": 10
+  },
+  {
+    "question_id": "TX720-17",
+    "question": "How do I inspect the oil level and leaks on the TX-720?",
+    "equipment_model": "TX-720",
+    "expected_manual": "TX720_synthetic_manual.pdf",
+    "expected_page_number": 17
+  },
+  {
+    "question_id": "TX720-24",
+    "question": "What should I check if the cooling fan on the TX-720 stops?",
+    "equipment_model": "TX-720",
+    "expected_manual": "TX720_synthetic_manual.pdf",
+    "expected_page_number": 24
+  },
+  {
+    "question_id": "TX720-31",
+    "question": "How do I check a winding temperature alarm on the TX-720?",
+    "equipment_model": "TX-720",
+    "expected_manual": "TX720_synthetic_manual.pdf",
+    "expected_page_number": 31
+  },
+  {
+    "question_id": "TX880-10",
+    "question": "What isolation checks must I complete before servicing the TX-880?",
+    "equipment_model": "TX-880",
+    "expected_manual": "TX880_synthetic_manual.pdf",
+    "expected_page_number": 10
+  },
+  {
+    "question_id": "TX880-17",
+    "question": "How do I inspect the oil level and leaks on the TX-880?",
+    "equipment_model": "TX-880",
+    "expected_manual": "TX880_synthetic_manual.pdf",
+    "expected_page_number": 17
+  },
+  {
+    "question_id": "TX880-24",
+    "question": "What should I check if the cooling fan on the TX-880 stops?",
+    "equipment_model": "TX-880",
+    "expected_manual": "TX880_synthetic_manual.pdf",
+    "expected_page_number": 24
+  },
+  {
+    "question_id": "TX880-31",
+    "question": "How do I check a winding temperature alarm on the TX-880?",
+    "equipment_model": "TX-880",
+    "expected_manual": "TX880_synthetic_manual.pdf",
+    "expected_page_number": 31
+  },
+  {
+    "question_id": "TX920-10",
+    "question": "What isolation checks must I complete before servicing the TX-920?",
+    "equipment_model": "TX-920",
+    "expected_manual": "TX920_synthetic_manual.pdf",
+    "expected_page_number": 10
+  },
+  {
+    "question_id": "TX920-17",
+    "question": "How do I inspect the oil level and leaks on the TX-920?",
+    "equipment_model": "TX-920",
+    "expected_manual": "TX920_synthetic_manual.pdf",
+    "expected_page_number": 17
+  },
+  {
+    "question_id": "TX920-24",
+    "question": "What should I check if the cooling fan on the TX-920 stops?",
+    "equipment_model": "TX-920",
+    "expected_manual": "TX920_synthetic_manual.pdf",
+    "expected_page_number": 24
+  },
+  {
+    "question_id": "TX920-31",
+    "question": "How do I check a winding temperature alarm on the TX-920?",
+    "equipment_model": "TX-920",
+    "expected_manual": "TX920_synthetic_manual.pdf",
+    "expected_page_number": 31
+  },
+  {
+    "question_id": "TX1050-10",
+    "question": "What isolation checks must I complete before servicing the TX-1050?",
+    "equipment_model": "TX-1050",
+    "expected_manual": "TX1050_synthetic_manual.pdf",
+    "expected_page_number": 10
+  },
+  {
+    "question_id": "TX1050-17",
+    "question": "How do I inspect the oil level and leaks on the TX-1050?",
+    "equipment_model": "TX-1050",
+    "expected_manual": "TX1050_synthetic_manual.pdf",
+    "expected_page_number": 17
+  },
+  {
+    "question_id": "TX1050-24",
+    "question": "What should I check if the cooling fan on the TX-1050 stops?",
+    "equipment_model": "TX-1050",
+    "expected_manual": "TX1050_synthetic_manual.pdf",
+    "expected_page_number": 24
+  },
+  {
+    "question_id": "TX1050-31",
+    "question": "How do I check a winding temperature alarm on the TX-1050?",
+    "equipment_model": "TX-1050",
+    "expected_manual": "TX1050_synthetic_manual.pdf",
+    "expected_page_number": 31
+  },
+  {
+    "question_id": "TX1200-10",
+    "question": "What isolation checks must I complete before servicing the TX-1200?",
+    "equipment_model": "TX-1200",
+    "expected_manual": "TX1200_synthetic_manual.pdf",
+    "expected_page_number": 10
+  },
+  {
+    "question_id": "TX1200-17",
+    "question": "How do I inspect the oil level and leaks on the TX-1200?",
+    "equipment_model": "TX-1200",
+    "expected_manual": "TX1200_synthetic_manual.pdf",
+    "expected_page_number": 17
+  },
+  {
+    "question_id": "TX1200-24",
+    "question": "What should I check if the cooling fan on the TX-1200 stops?",
+    "equipment_model": "TX-1200",
+    "expected_manual": "TX1200_synthetic_manual.pdf",
+    "expected_page_number": 24
+  },
+  {
+    "question_id": "TX1200-31",
+    "question": "How do I check a winding temperature alarm on the TX-1200?",
+    "equipment_model": "TX-1200",
+    "expected_manual": "TX1200_synthetic_manual.pdf",
+    "expected_page_number": 31
+  },
+  {
+    "question_id": "TX1500-10",
+    "question": "What isolation checks must I complete before servicing the TX-1500?",
+    "equipment_model": "TX-1500",
+    "expected_manual": "TX1500_synthetic_manual.pdf",
+    "expected_page_number": 10
+  },
+  {
+    "question_id": "TX1500-17",
+    "question": "How do I inspect the oil level and leaks on the TX-1500?",
+    "equipment_model": "TX-1500",
+    "expected_manual": "TX1500_synthetic_manual.pdf",
+    "expected_page_number": 17
+  },
+  {
+    "question_id": "TX1500-24",
+    "question": "What should I check if the cooling fan on the TX-1500 stops?",
+    "equipment_model": "TX-1500",
+    "expected_manual": "TX1500_synthetic_manual.pdf",
+    "expected_page_number": 24
+  },
+  {
+    "question_id": "TX1500-31",
+    "question": "How do I check a winding temperature alarm on the TX-1500?",
+    "equipment_model": "TX-1500",
+    "expected_manual": "TX1500_synthetic_manual.pdf",
+    "expected_page_number": 31
+  },
+  {
+    "question_id": "TX1800-10",
+    "question": "What isolation checks must I complete before servicing the TX-1800?",
+    "equipment_model": "TX-1800",
+    "expected_manual": "TX1800_synthetic_manual.pdf",
+    "expected_page_number": 10
+  },
+  {
+    "question_id": "TX1800-17",
+    "question": "How do I inspect the oil level and leaks on the TX-1800?",
+    "equipment_model": "TX-1800",
+    "expected_manual": "TX1800_synthetic_manual.pdf",
+    "expected_page_number": 17
+  },
+  {
+    "question_id": "TX1800-24",
+    "question": "What should I check if the cooling fan on the TX-1800 stops?",
+    "equipment_model": "TX-1800",
+    "expected_manual": "TX1800_synthetic_manual.pdf",
+    "expected_page_number": 24
+  },
+  {
+    "question_id": "TX1800-31",
+    "question": "How do I check a winding temperature alarm on the TX-1800?",
+    "equipment_model": "TX-1800",
+    "expected_manual": "TX1800_synthetic_manual.pdf",
+    "expected_page_number": 31
+  }
+]

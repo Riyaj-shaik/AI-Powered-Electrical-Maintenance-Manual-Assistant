@@ -1,0 +1,282 @@
+[
+  {
+    "question_id": "TX450-10",
+    "manual_id": "TX450",
+    "expected_manual": "TX450_synthetic_manual.pdf",
+    "equipment_model": "TX-450",
+    "page_number": 10
+  },
+  {
+    "question_id": "TX450-17",
+    "manual_id": "TX450",
+    "expected_manual": "TX450_synthetic_manual.pdf",
+    "equipment_model": "TX-450",
+    "page_number": 17
+  },
+  {
+    "question_id": "TX450-24",
+    "manual_id": "TX450",
+    "expected_manual": "TX450_synthetic_manual.pdf",
+    "equipment_model": "TX-450",
+    "page_number": 24
+  },
+  {
+    "question_id": "TX450-31",
+    "manual_id": "TX450",
+    "expected_manual": "TX450_synthetic_manual.pdf",
+    "equipment_model": "TX-450",
+    "page_number": 31
+  },
+  {
+    "question_id": "TX550-10",
+    "manual_id": "TX550",
+    "expected_manual": "TX550_synthetic_manual.pdf",
+    "equipment_model": "TX-550",
+    "page_number": 10
+  },
+  {
+    "question_id": "TX550-17",
+    "manual_id": "TX550",
+    "expected_manual": "TX550_synthetic_manual.pdf",
+    "equipment_model": "TX-550",
+    "page_number": 17
+  },
+  {
+    "question_id": "TX550-24",
+    "manual_id": "TX550",
+    "expected_manual": "TX550_synthetic_manual.pdf",
+    "equipment_model": "TX-550",
+    "page_number": 24
+  },
+  {
+    "question_id": "TX550-31",
+    "manual_id": "TX550",
+    "expected_manual": "TX550_synthetic_manual.pdf",
+    "equipment_model": "TX-550",
+    "page_number": 31
+  },
+  {
+    "question_id": "TX660-10",
+    "manual_id": "TX660",
+    "expected_manual": "TX660_synthetic_manual.pdf",
+    "equipment_model": "TX-660",
+    "page_number": 10
+  },
+  {
+    "question_id": "TX660-17",
+    "manual_id": "TX660",
+    "expected_manual": "TX660_synthetic_manual.pdf",
+    "equipment_model": "TX-660",
+    "page_number": 17
+  },
+  {
+    "question_id": "TX660-24",
+    "manual_id": "TX660",
+    "expected_manual": "TX660_synthetic_manual.pdf",
+    "equipment_model": "TX-660",
+    "page_number": 24
+  },
+  {
+    "question_id": "TX660-31",
+    "manual_id": "TX660",
+    "expected_manual": "TX660_synthetic_manual.pdf",
+    "equipment_model": "TX-660",
+    "page_number": 31
+  },
+  {
+    "question_id": "TX720-10",
+    "manual_id": "TX720",
+    "expected_manual": "TX720_synthetic_manual.pdf",
+    "equipment_model": "TX-720",
+    "page_number": 10
+  },
+  {
+    "question_id": "TX720-17",
+    "manual_id": "TX720",
+    "expected_manual": "TX720_synthetic_manual.pdf",
+    "equipment_model": "TX-720",
+    "page_number": 17
+  },
+  {
+    "question_id": "TX720-24",
+    "manual_id": "TX720",
+    "expected_manual": "TX720_synthetic_manual.pdf",
+    "equipment_model": "TX-720",
+    "page_number": 24
+  },
+  {
+    "question_id": "TX720-31",
+    "manual_id": "TX720",
+    "expected_manual": "TX720_synthetic_manual.pdf",
+    "equipment_model": "TX-720",
+    "page_number": 31
+  },
+  {
+    "question_id": "TX880-10",
+    "manual_id": "TX880",
+    "expected_manual": "TX880_synthetic_manual.pdf",
+    "equipment_model": "TX-880",
+    "page_number": 10
+  },
+  {
+    "question_id": "TX880-17",
+    "manual_id": "TX880",
+    "expected_manual": "TX880_synthetic_manual.pdf",
+    "equipment_model": "TX-880",
+    "page_number": 17
+  },
+  {
+    "question_id": "TX880-24",
+    "manual_id": "TX880",
+    "expected_manual": "TX880_synthetic_manual.pdf",
+    "equipment_model": "TX-880",
+    "page_number": 24
+  },
+  {
+    "question_id": "TX880-31",
+    "manual_id": "TX880",
+    "expected_manual": "TX880_synthetic_manual.pdf",
+    "equipment_model": "TX-880",
+    "page_number": 31
+  },
+  {
+    "question_id": "TX920-10",
+    "manual_id": "TX920",
+    "expected_manual": "TX920_synthetic_manual.pdf",
+    "equipment_model": "TX-920",
+    "page_number": 10
+  },
+  {
+    "question_id": "TX920-17",
+    "manual_id": "TX920",
+    "expected_manual": "TX920_synthetic_manual.pdf",
+    "equipment_model": "TX-920",
+    "page_number": 17
+  },
+  {
+    "question_id": "TX920-24",
+    "manual_id": "TX920",
+    "expected_manual": "TX920_synthetic_manual.pdf",
+    "equipment_model": "TX-920",
+    "page_number": 24
+  },
+  {
+    "question_id": "TX920-31",
+    "manual_id": "TX920",
+    "expected_manual": "TX920_synthetic_manual.pdf",
+    "equipment_model": "TX-920",
+    "page_number": 31
+  },
+  {
+    "question_id": "TX1050-10",
+    "manual_id": "TX1050",
+    "expected_manual": "TX1050_synthetic_manual.pdf",
+    "equipment_model": "TX-1050",
+    "page_number": 10
+  },
+  {
+    "question_id": "TX1050-17",
+    "manual_id": "TX1050",
+    "expected_manual": "TX1050_synthetic_manual.pdf",
+    "equipment_model": "TX-1050",
+    "page_number": 17
+  },
+  {
+    "question_id": "TX1050-24",
+    "manual_id": "TX1050",
+    "expected_manual": "TX1050_synthetic_manual.pdf",
+    "equipment_model": "TX-1050",
+    "page_number": 24
+  },
+  {
+    "question_id": "TX1050-31",
+    "manual_id": "TX1050",
+    "expected_manual": "TX1050_synthetic_manual.pdf",
+    "equipment_model": "TX-1050",
+    "page_number": 31
+  },
+  {
+    "question_id": "TX1200-10",
+    "manual_id": "TX1200",
+    "expected_manual": "TX1200_synthetic_manual.pdf",
+    "equipment_model": "TX-1200",
+    "page_number": 10
+  },
+  {
+    "question_id": "TX1200-17",
+    "manual_id": "TX1200",
+    "expected_manual": "TX1200_synthetic_manual.pdf",
+    "equipment_model": "TX-1200",
+    "page_number": 17
+  },
+  {
+    "question_id": "TX1200-24",
+    "manual_id": "TX1200",
+    "expected_manual": "TX1200_synthetic_manual.pdf",
+    "equipment_model": "TX-1200",
+    "page_number": 24
+  },
+  {
+    "question_id": "TX1200-31",
+    "manual_id": "TX1200",
+    "expected_manual": "TX1200_synthetic_manual.pdf",
+    "equipment_model": "TX-1200",
+    "page_number": 31
+  },
+  {
+    "question_id": "TX1500-10",
+    "manual_id": "TX1500",
+    "expected_manual": "TX1500_synthetic_manual.pdf",
+    "equipment_model": "TX-1500",
+    "page_number": 10
+  },
+  {
+    "question_id": "TX1500-17",
+    "manual_id": "TX1500",
+    "expected_manual": "TX1500_synthetic_manual.pdf",
+    "equipment_model": "TX-1500",
+    "page_number": 17
+  },
+  {
+    "question_id": "TX1500-24",
+    "manual_id": "TX1500",
+    "expected_manual": "TX1500_synthetic_manual.pdf",
+    "equipment_model": "TX-1500",
+    "page_number": 24
+  },
+  {
+    "question_id": "TX1500-31",
+    "manual_id": "TX1500",
+    "expected_manual": "TX1500_synthetic_manual.pdf",
+    "equipment_model": "TX-1500",
+    "page_number": 31
+  },
+  {
+    "question_id": "TX1800-10",
+    "manual_id": "TX1800",
+    "expected_manual": "TX1800_synthetic_manual.pdf",
+    "equipment_model": "TX-1800",
+    "page_number": 10
+  },
+  {
+    "question_id": "TX1800-17",
+    "manual_id": "TX1800",
+    "expected_manual": "TX1800_synthetic_manual.pdf",
+    "equipment_model": "TX-1800",
+    "page_number": 17
+  },
+  {
+    "question_id": "TX1800-24",
+    "manual_id": "TX1800",
+    "expected_manual": "TX1800_synthetic_manual.pdf",
+    "equipment_model": "TX-1800",
+    "page_number": 24
+  },
+  {
+    "question_id": "TX1800-31",
+    "manual_id": "TX1800",
+    "expected_manual": "TX1800_synthetic_manual.pdf",
+    "equipment_model": "TX-1800",
+    "page_number": 31
+  }
+]
