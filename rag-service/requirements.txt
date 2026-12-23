@@ -4,5 +4,6 @@ Pillow>=10,<12
 pytesseract>=0.3.13,<0.4
 sentence-transformers>=3,<4
 chromadb>=0.5,<2
+groq>=0.13,<1
 pytest>=8,<9
 

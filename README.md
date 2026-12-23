@@ -4,7 +4,7 @@ An engineer-facing search assistant for finding model-specific maintenance instr
 
 ## Current progress
 
-Phase 1 established the project layout. Phases 2–5 added PDF extraction, OCR, chunking, local embeddings, and ChromaDB storage. Phase 6 adds model-aware semantic retrieval. No evaluation results or performance claims are reported until measurements have been run.
+Phase 1 established the project layout. Phases 2–6 added PDF extraction, OCR, chunking, local embeddings, ChromaDB storage, and model-aware retrieval. Phase 7 adds optional Groq answer generation. No evaluation results or performance claims are reported until measurements have been run.
 
 ## Python service setup (Windows)
 
@@ -72,6 +72,14 @@ ChromaDB persists under `rag-service/chroma_db/` and stores the chunk text, vect
 The retrieval layer embeds each question with the same local sentence-transformer model and searches Chroma with an exact equipment-model filter. Missing or conflicting model information returns a clarification status without searching. Results include the matching text, manual name, model, page, section, OCR information, and Chroma distance. The default distance cutoff is `0.9` and can be changed when constructing `ManualRetriever`; it must be tuned with the evaluation set before relying on it operationally.
 
 The retrieval module is `rag-service/app/rag/retriever.py`. It is ready to be called by the Python API in a later phase; no HTTP service is added here.
+
+## Optional Groq answer generation
+
+Local extraction, embeddings, Chroma storage, and retrieval do not need a Groq key. To request generated answers, set `GROQ_API_KEY` in the server environment; keep it out of source control and the frontend. `GROQ_MODEL` optionally overrides the default model. Temperature, request timeout, and output token limit can be set when constructing `GroqAnswerProvider`.
+
+Groq is a hosted API and may charge for usage based on the account and model. The provider makes no request until it has a key and receives matching retrieval evidence. It requests structured output, assigns sources only from the retrieved chunks, keeps original excerpts available to the caller, and marks every answer for engineer verification. Rate limits, timeouts, and provider failures return safe errors without logging prompts or secrets.
+
+The provider is in `rag-service/app/llm/groq_provider.py`; the API layer will connect it in a later phase. Check Groq's current [model pricing and availability](https://console.groq.com/docs/models) before enabling hosted generation.
 
 ## Current machine setup status
 
